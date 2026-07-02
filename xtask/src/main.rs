@@ -408,8 +408,8 @@ fn cmd_serve() {
     let site_canon = fs::canonicalize(&site).expect(
         "site/ not found — run `cargo xtask build` first (e.g. `cargo xtask serve` runs build automatically)",
     );
-    let addr = "127.0.0.1:3000";
-    let listener = TcpListener::bind(addr).expect("failed to bind port 3000");
+    let addr = env::var("XTASK_BIND").unwrap_or_else(|_| "0.0.0.0:3000".to_string());
+    let listener = TcpListener::bind(&addr).expect("failed to bind port 3000");
 
     // Handle Ctrl+C gracefully so cargo doesn't report an error
     ctrlc_exit();
